@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "wrapped": "tsx --env-file=.env.local scripts/wrapped.mts",
-    "tg:webhook": "tsx --env-file=.env.local scripts/tg-webhook.mts"
+    "tg:webhook": "tsx --env-file=.env.local scripts/tg-webhook.mts",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@solana/actions": "^1.6.6",

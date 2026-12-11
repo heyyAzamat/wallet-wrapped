@@ -27,11 +27,11 @@ git clone https://github.com/heyyAzamat/wallet-wrapped && cd wallet-wrapped
 npm install
 cp .env.example .env.local     # fill in COINGECKO_API_KEY at least; everything else is optional
 npm run dev                    # http://localhost:3000
-npm test                       # unit tests (balances, PnL, prices, explanations, Blink, dust)
+npm run typecheck && npm test  # types + unit tests (balances, PnL, prices, explanations, Blink, dust)
 npm run wrapped -- <address>   # print a wallet's report in the terminal
 ```
 
-Without any keys the app still runs. It uses CoinGecko's keyless public API and the public Solana RPC, but both are slower and rate-limited. A free [Helius](https://helius.dev) RPC URL in `SOLANA_RPC_URL` makes big wallets much faster.
+Without any keys the app still runs. It uses CoinGecko's keyless public API (on-chain data via the public GeckoTerminal API) and the public Solana RPC. We tested this from a fresh clone: the demo wallet's report took about 4 minutes instead of about 10 seconds. It is also less complete, because hourly prices of unlisted tokens need a key, so more tokens show as "can't price yet". With a CoinGecko key and a free [Helius](https://helius.dev) RPC URL in `SOLANA_RPC_URL`, the same report takes about 10 seconds.
 
 **Deploy (Vercel):** import the repo and set the env vars from `.env.example`. For the weekly digest, add Upstash Redis from the Vercel Marketplace and a `TELEGRAM_BOT_TOKEN`, then run `npm run tg:webhook` once. The cron job in `vercel.json` runs Mondays at 09:00 UTC.
 
@@ -52,7 +52,7 @@ All calls go through one client (`src/lib/coingecko.ts`) with:
 - a request pacer
 - retries with backoff on 429/5xx that honour `retry-after`
 
-If the key is rejected (for example, a trial key expiring), the client switches to the keyless public API at a slower pace instead of failing. "Data provided by CoinGecko" appears on every screen and every share image.
+If the key is rejected (for example, a trial key expiring), the client switches to the keyless public API (and GeckoTerminal for on-chain data) at a slower pace instead of failing. "Data provided by CoinGecko" appears on every screen and every share image.
 
 ## How Solana is used
 

@@ -9,6 +9,8 @@ import { TtlCache, backoffMs, chunk, pacer, sleep } from "./util";
 
 export const CG_PRO = "https://pro-api.coingecko.com/api/v3";
 export const CG_PUBLIC = "https://api.coingecko.com/api/v3";
+/** Keyless on-chain data (CoinGecko's GeckoTerminal API): the public CoinGecko API rejects /onchain without a key. */
+export const GT_PUBLIC = "https://api.geckoterminal.com/api/v2";
 
 export class CoinGeckoError extends Error {
   constructor(public status: number, public path: string, message: string) {
@@ -34,7 +36,8 @@ export function createCoinGecko(opts: { apiKey?: string; fetchImpl?: typeof fetc
     for (let attempt = 0; ; attempt++) {
       const pro = status.mode === "pro";
       await (pro ? wait() : waitPublic());
-      const url = `${pro ? CG_PRO : CG_PUBLIC}${path}${qs.size ? `?${qs}` : ""}`;
+      const base = pro ? CG_PRO : path.startsWith("/onchain/") ? GT_PUBLIC : CG_PUBLIC;
+      const url = `${base}${pro ? path : path.replace(/^\/onchain/, "")}${qs.size ? `?${qs}` : ""}`;
       let res: Response;
       try {
         res = await f(url, { headers: pro ? { accept: "application/json", "x-cg-pro-api-key": apiKey } : { accept: "application/json" } });

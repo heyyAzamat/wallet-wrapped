@@ -59,6 +59,16 @@ describe("CoinGecko client", () => {
     expect(c.status.mode).toBe("public");
   });
 
+  it("keyless mode sends on-chain calls to GeckoTerminal", async () => {
+    const urls: string[] = [];
+    const f = fakeFetch((u) => (urls.push(u), { body: { data: [] } }));
+    const c = createCoinGecko({ fetchImpl: f });
+    await c.get("/onchain/networks/solana/tokens/multi/M1", { include: "top_pools" });
+    await c.get("/simple/price", { ids: "solana", vs_currencies: "usd" });
+    expect(urls[0]).toBe("https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/M1?include=top_pools");
+    expect(urls[1]).toMatch(/^https:\/\/api\.coingecko\.com\/api\/v3\/simple\/price/);
+  });
+
   it("parses tokens/multi with top pool", async () => {
     const f = fakeFetch(() => ({
       body: {
