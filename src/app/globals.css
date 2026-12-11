@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --fg: #0b0a10;
+  --muted: #6f6c7a;
+  --line: #ebe9f0;
+  --surface: #f6f5f9;
+  --marquee: #e9e7ef;
+}
+.dark {
+  --bg: #08070c;
+  --fg: #f4f2f8;
+  --muted: #9b97a8;
+  --line: #24212d;
+  --surface: #131119;
+  --marquee: #1b1824;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-ink: #0b0a10;
+  --color-violet: #5b3df5;
+  --color-violet-2: #8e7bff;
+  --color-lime: #d7ff3a;
+  --color-mint: #d7ff3a;
+  --color-coral: #ff6a55;
+  --color-cream: #ffffff;
+  --color-sky: #5b3df5;
+  --color-amber: #ffffff;
+  --color-pink: #d7ff3a;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-tight), var(--font-inter), ui-sans-serif, sans-serif;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin3d: spin3d 36s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes spin3d {
+  from { transform: rotateX(-6deg) rotateY(0deg); }
+  to { transform: rotateX(-6deg) rotateY(-360deg); }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #5b3df5;
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid #5b3df5;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* card surfaces */
+.surface-violet {
+  background: radial-gradient(120% 80% at 70% 10%, #9a88ff 0%, #5b3df5 45%, #2a1690 100%);
+  color: #fff;
+}
+.surface-ink {
+  background: radial-gradient(90% 60% at 80% 0%, #2b2540 0%, #0b0a10 60%);
+  color: #fff;
+}
+.surface-lime {
+  background: radial-gradient(120% 90% at 20% 0%, #f0ff9e 0%, #d7ff3a 55%, #b8e61c 100%);
+  color: #0b0a10;
+}
+.surface-white {
+  background: linear-gradient(180deg, #ffffff 0%, #f1effa 100%);
+  color: #0b0a10;
+}
+.surface-coral {
+  background: radial-gradient(120% 90% at 20% 0%, #ffb2a6 0%, #ff6a55 55%, #e2432f 100%);
+  color: #0b0a10;
+}
+.glow {
+  background: radial-gradient(closest-side, rgba(110, 80, 255, 0.85), rgba(91, 61, 245, 0.35) 55%, transparent 100%);
 }
