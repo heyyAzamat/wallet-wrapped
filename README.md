@@ -4,7 +4,7 @@
 
 Built for the Long Tail hackathon (CoinGecko API × Superteam), Consumer Apps track.
 
-**Live:** _coming soon_ · **Demo video:** _coming soon_
+**Live:** https://wallet-wrapped-nine.vercel.app · **Telegram:** [@walletwrappedbot](https://t.me/walletwrappedbot) · **Demo video:** _coming soon_
 
 | Landing | Story card | Share card (RU, KZT) |
 |---|---|---|
